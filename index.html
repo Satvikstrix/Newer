@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeavyHaul — Heavy Logistics & Cargo Transport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="6" fill="#FF6A00"/>
+          <path d="M4 22V14l6-6h10l8 8v6H4Z" fill="#fff" opacity=".15"/>
+          <path d="M4 22h24M12 22V14M20 22V16" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="9" cy="24" r="2" fill="#FF6A00" stroke="#fff" stroke-width="2"/>
+          <circle cx="23" cy="24" r="2" fill="#FF6A00" stroke="#fff" stroke-width="2"/>
+          <path d="M4 14h8V8h8l6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>HeavyHaul</span>
+      </a>
+
+      <nav class="nav__links">
+        <a href="#services">Services</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="btn btn--ghost">Track Shipment</button>
+        <button class="btn btn--orange">Get a Quote</button>
+      </div>
+
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__road"></div>
+      <div class="hero__particles" id="particles"></div>
+      <!-- Animated massive truck SVG -->
+      <div class="truck-scene">
+        <svg class="truck-svg" viewBox="0 0 900 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Road shadow -->
+          <ellipse cx="450" cy="295" rx="420" ry="18" fill="#000" opacity=".5"/>
+          <!-- Trailer -->
+          <rect x="60" y="120" width="560" height="160" rx="8" fill="#1a1a2e"/>
+          <rect x="60" y="120" width="560" height="160" rx="8" stroke="#FF6A00" stroke-width="2"/>
+          <!-- Trailer stripes -->
+          <rect x="60" y="120" width="560" height="8" rx="2" fill="#FF6A00"/>
+          <rect x="60" y="272" width="560" height="8" rx="2" fill="#FF6A00"/>
+          <!-- Logo on trailer -->
+          <text x="340" y="210" font-family="Bebas Neue,sans-serif" font-size="42" fill="#FF6A00" text-anchor="middle" opacity=".9">HEAVYHAUL</text>
+          <text x="340" y="235" font-family="Inter,sans-serif" font-size="12" fill="#888" text-anchor="middle" letter-spacing="4">HEAVY CARGO LOGISTICS</text>
+          <!-- Trailer ribs -->
+          <line x1="140" y1="128" x2="140" y2="272" stroke="#2a2a4e" stroke-width="2"/>
+          <line x1="220" y1="128" x2="220" y2="272" stroke="#2a2a4e" stroke-width="2"/>
+          <line x1="300" y1="128" x2="300" y2="272" stroke="#2a2a4e" stroke-width="2"/>
+          <line x1="460" y1="128" x2="460" y2="272" stroke="#2a2a4e" stroke-width="2"/>
+          <line x1="540" y1="128" x2="540" y2="272" stroke="#2a2a4e" stroke-width="2"/>
+          <!-- Cab -->
+          <rect x="620" y="80" width="220" height="200" rx="12" fill="#0d0d1a"/>
+          <rect x="620" y="80" width="220" height="200" rx="12" stroke="#FF6A00" stroke-width="2"/>
+          <!-- Windshield -->
+          <rect x="640" y="95" width="180" height="100" rx="8" fill="#0a2a4a"/>
+          <rect x="640" y="95" width="180" height="100" rx="8" stroke="#1a4a7a" stroke-width="1"/>
+          <!-- Windshield glare -->
+          <path d="M650 100 L700 100 L680 145 Z" fill="#fff" opacity=".05"/>
+          <!-- Cab grill -->
+          <rect x="620" y="220" width="220" height="60" rx="4" fill="#111"/>
+          <line x1="640" y1="225" x2="640" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="660" y1="225" x2="660" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="680" y1="225" x2="680" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="700" y1="225" x2="700" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="720" y1="225" x2="720" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="740" y1="225" x2="740" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="760" y1="225" x2="760" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="780" y1="225" x2="780" y2="275" stroke="#333" stroke-width="2"/>
+          <line x1="800" y1="225" x2="800" y2="275" stroke="#333" stroke-width="2"/>
+          <!-- Headlights -->
+          <rect x="820" y="130" width="20" height="14" rx="4" fill="#FFF3B0"/>
+          <rect x="820" y="150" width="20" height="14" rx="4" fill="#FFF3B0"/>
+          <!-- Headlight glow -->
+          <rect x="820" y="130" width="20" height="14" rx="4" fill="#FF0" opacity=".3" filter="url(#glow)"/>
+          <!-- Cab stripe -->
+          <rect x="620" y="80" width="8" height="200" rx="4" fill="#FF6A00"/>
+          <!-- Exhaust pipes -->
+          <rect x="608" y="60" width="10" height="80" rx="5" fill="#333"/>
+          <rect x="595" y="55" width="10" height="85" rx="5" fill="#2a2a2a"/>
+          <!-- Smoke puffs -->
+          <circle class="smoke" cx="613" cy="52" r="12" fill="#444" opacity=".6"/>
+          <circle class="smoke smoke-2" cx="600" cy="45" r="16" fill="#333" opacity=".4"/>
+          <circle class="smoke smoke-3" cx="618" cy="38" r="8" fill="#555" opacity=".3"/>
+          <!-- Wheels -->
+          <!-- Trailer wheels left -->
+          <circle cx="160" cy="288" r="28" fill="#111" stroke="#444" stroke-width="3"/>
+          <circle cx="160" cy="288" r="20" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+          <circle cx="160" cy="288" r="8" fill="#333"/>
+          <!-- Trailer wheels right -->
+          <circle cx="240" cy="288" r="28" fill="#111" stroke="#444" stroke-width="3"/>
+          <circle cx="240" cy="288" r="20" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+          <circle cx="240" cy="288" r="8" fill="#333"/>
+          <!-- More trailer wheels -->
+          <circle cx="460" cy="288" r="28" fill="#111" stroke="#444" stroke-width="3"/>
+          <circle cx="460" cy="288" r="20" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+          <circle cx="460" cy="288" r="8" fill="#333"/>
+          <circle cx="540" cy="288" r="28" fill="#111" stroke="#444" stroke-width="3"/>
+          <circle cx="540" cy="288" r="20" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+          <circle cx="540" cy="288" r="8" fill="#333"/>
+          <!-- Cab drive wheels -->
+          <circle cx="680" cy="288" r="32" fill="#111" stroke="#FF6A00" stroke-width="3"/>
+          <circle cx="680" cy="288" r="22" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+          <circle cx="680" cy="288" r="9" fill="#FF6A00" opacity=".5"/>
+          <circle cx="780" cy="288" r="32" fill="#111" stroke="#FF6A00" stroke-width="3"/>
+          <circle cx="780" cy="288" r="22" fill="#1a1a1a" stroke="#555" stroke-width="2"/>
+          <circle cx="780" cy="288" r="9" fill="#FF6A00" opacity=".5"/>
+          <!-- Wheel spokes -->
+          <line x1="680" y1="256" x2="680" y2="320" stroke="#333" stroke-width="2"/>
+          <line x1="648" y1="288" x2="712" y2="288" stroke="#333" stroke-width="2"/>
+          <line x1="657" y1="265" x2="703" y2="311" stroke="#333" stroke-width="2"/>
+          <line x1="703" y1="265" x2="657" y2="311" stroke="#333" stroke-width="2"/>
+          <line x1="780" y1="256" x2="780" y2="320" stroke="#333" stroke-width="2"/>
+          <line x1="748" y1="288" x2="812" y2="288" stroke="#333" stroke-width="2"/>
+          <line x1="757" y1="265" x2="803" y2="311" stroke="#333" stroke-width="2"/>
+          <line x1="803" y1="265" x2="757" y2="311" stroke="#333" stroke-width="2"/>
+          <!-- Hitch -->
+          <rect x="610" y="250" width="20" height="12" rx="3" fill="#555"/>
+          <!-- Defs -->
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="pulse-dot"></span>
+        Trusted by 5,000+ Industrial Companies
+      </div>
+      <h1 class="hero__title">
+        Move The World's<br/>
+        <em>Heaviest Cargo</em><br/>
+        With Precision.
+      </h1>
+      <p class="hero__sub">
+        Industry-leading heavy transport solutions — oversized loads, project cargo,
+        and time-critical freight delivered across continents with zero compromise.
+      </p>
+      <div class="hero__cta">
+        <button class="btn btn--orange btn--lg">Get Instant Quote</button>
+        <button class="btn btn--outline btn--lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/>
+          </svg>
+          Watch How It Works
+        </button>
+      </div>
+      <div class="hero__trust">
+        <div class="trust-item"><span>ISO 9001</span><small>Certified</small></div>
+        <div class="trust-item"><span>24/7</span><small>Live Tracking</small></div>
+        <div class="trust-item"><span>150+</span><small>Countries</small></div>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ─── FLEET CARDS ───────────────────────────────────────────────────── -->
+  <section class="fleet" id="fleet">
+    <div class="container">
+      <div class="section-label">Our Fleet</div>
+      <div class="fleet__header">
+        <h2>Purpose-Built <em>Machinery</em><br/>For Every Load.</h2>
+        <p>From lowboy flatbeds to multi-axle modular trailers — we match the right vehicle to your cargo's exact spec.</p>
+      </div>
+
+      <div class="fleet__grid">
+
+        <div class="fleet-card fleet-card--featured">
+          <div class="fleet-card__badge">Most Popular</div>
+          <div class="fleet-card__icon">
+            <svg viewBox="0 0 120 80" fill="none">
+              <!-- Lowboy trailer -->
+              <rect x="10" y="30" width="70" height="30" rx="3" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1.5"/>
+              <rect x="80" y="20" width="30" height="40" rx="4" fill="#0d0d1a" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="25" cy="65" r="9" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="55" cy="65" r="9" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="95" cy="65" r="9" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <!-- Cargo box on trailer -->
+              <rect x="15" y="15" width="55" height="18" rx="2" fill="#FF6A00" opacity=".8"/>
+              <text x="42" y="27" font-size="8" fill="#000" text-anchor="middle" font-weight="bold">CARGO</text>
+            </svg>
+          </div>
+          <h3>Lowboy Flatbed</h3>
+          <p>Ideal for heavy construction equipment — excavators, cranes, and industrial machinery up to 120 tons.</p>
+          <div class="fleet-card__specs">
+            <span><b>120t</b> Payload</span>
+            <span><b>48ft</b> Deck</span>
+            <span><b>Multi-axle</b></span>
+          </div>
+          <a href="#" class="fleet-card__link">View Specs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="fleet-card">
+          <div class="fleet-card__icon">
+            <svg viewBox="0 0 120 80" fill="none">
+              <!-- Tanker -->
+              <ellipse cx="55" cy="38" rx="42" ry="20" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1.5"/>
+              <rect x="13" y="38" width="84" height="20" rx="2" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1"/>
+              <rect x="90" y="25" width="25" height="33" rx="4" fill="#0d0d1a" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="30" cy="63" r="9" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="65" cy="63" r="9" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="100" cy="63" r="9" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <line x1="55" y1="18" x2="55" y2="25" stroke="#FF6A00" stroke-width="2"/>
+              <circle cx="55" cy="16" r="4" fill="#FF6A00"/>
+            </svg>
+          </div>
+          <h3>Tanker Transport</h3>
+          <p>Pressurized and non-pressurized liquid cargo transport — chemicals, fuel, and bulk liquids.</p>
+          <div class="fleet-card__specs">
+            <span><b>40,000L</b> Capacity</span>
+            <span><b>ADR</b> Certified</span>
+          </div>
+          <a href="#" class="fleet-card__link">View Specs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="fleet-card">
+          <div class="fleet-card__icon">
+            <svg viewBox="0 0 120 80" fill="none">
+              <!-- Multi-axle -->
+              <rect x="5" y="28" width="80" height="28" rx="3" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1.5"/>
+              <rect x="85" y="18" width="28" height="38" rx="4" fill="#0d0d1a" stroke="#FF6A00" stroke-width="1.5"/>
+              <!-- Many axles -->
+              <circle cx="18" cy="62" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="35" cy="62" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="52" cy="62" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="69" cy="62" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="95" cy="62" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <!-- Wind turbine blade on top -->
+              <rect x="20" y="10" width="60" height="20" rx="2" fill="#FF6A00" opacity=".5"/>
+              <path d="M20 20 L80 20" stroke="#FF6A00" stroke-width="1" stroke-dasharray="4 2"/>
+            </svg>
+          </div>
+          <h3>Modular Multi-Axle</h3>
+          <p>Unlimited length and payload through modular axle combination — wind turbines, reactor vessels, bridges.</p>
+          <div class="fleet-card__specs">
+            <span><b>500t+</b> Payload</span>
+            <span><b>Modular</b></span>
+          </div>
+          <a href="#" class="fleet-card__link">View Specs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="fleet-card">
+          <div class="fleet-card__icon">
+            <svg viewBox="0 0 120 80" fill="none">
+              <!-- Crane truck -->
+              <rect x="5" y="38" width="70" height="28" rx="4" fill="#0d0d1a" stroke="#FF6A00" stroke-width="1.5"/>
+              <rect x="55" y="25" width="25" height="40" rx="3" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1.5"/>
+              <!-- Crane arm -->
+              <line x1="75" y1="25" x2="110" y2="5" stroke="#FF6A00" stroke-width="3"/>
+              <line x1="110" y1="5" x2="110" y2="35" stroke="#FF6A00" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="110" cy="38" r="5" fill="#FF6A00" opacity=".8"/>
+              <!-- Wheels -->
+              <circle cx="22" cy="70" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="42" cy="70" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+              <circle cx="70" cy="70" r="8" fill="#111" stroke="#FF6A00" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Crane & Heavy Lift</h3>
+          <p>Mobile crane service for on-site placement of industrial components — up to 500-ton lifting capacity.</p>
+          <div class="fleet-card__specs">
+            <span><b>500t</b> Lift</span>
+            <span><b>Boom</b> 100m</span>
+          </div>
+          <a href="#" class="fleet-card__link">View Specs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT / SPLIT ─────────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="about__visual">
+      <div class="about__scene">
+        <!-- Industrial port scene -->
+        <svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="port-svg">
+          <!-- Sky gradient -->
+          <rect width="500" height="400" fill="url(#portSky)"/>
+          <!-- Stars -->
+          <circle cx="50" cy="30" r="1.5" fill="#fff" opacity=".6"/>
+          <circle cx="120" cy="15" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="200" cy="25" r="1.5" fill="#fff" opacity=".7"/>
+          <circle cx="350" cy="10" r="1" fill="#fff" opacity=".4"/>
+          <circle cx="430" cy="35" r="1.5" fill="#fff" opacity=".6"/>
+          <circle cx="470" cy="20" r="1" fill="#fff" opacity=".5"/>
+          <!-- Moon -->
+          <circle cx="440" cy="40" r="22" fill="#FFF9C4" opacity=".9"/>
+          <circle cx="452" cy="32" r="18" fill="#0a0a16"/>
+          <!-- Crane towers -->
+          <rect x="60" y="80" width="8" height="220" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1"/>
+          <rect x="180" y="60" width="8" height="240" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1"/>
+          <rect x="300" y="70" width="8" height="230" fill="#1a1a2e" stroke="#FF6A00" stroke-width="1"/>
+          <!-- Crane booms -->
+          <line x1="64" y1="80" x2="140" y2="45" stroke="#FF6A00" stroke-width="2.5"/>
+          <line x1="184" y1="60" x2="260" y2="30" stroke="#FF6A00" stroke-width="2.5"/>
+          <line x1="304" y1="70" x2="380" y2="40" stroke="#FF6A00" stroke-width="2.5"/>
+          <!-- Crane cables -->
+          <line x1="140" y1="45" x2="140" y2="190" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="260" y1="30" x2="260" y2="170" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="380" y1="40" x2="380" y2="180" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Cargo containers stacked -->
+          <rect x="90" y="190" width="90" height="50" rx="2" fill="#CC3300"/>
+          <rect x="90" y="145" width="90" height="42" rx="2" fill="#003366"/>
+          <rect x="90" y="103" width="90" height="40" rx="2" fill="#006600"/>
+          <rect x="195" y="170" width="80" height="50" rx="2" fill="#FF6A00"/>
+          <rect x="195" y="125" width="80" height="42" rx="2" fill="#222"/>
+          <rect x="290" y="180" width="85" height="50" rx="2" fill="#663399"/>
+          <rect x="290" y="135" width="85" height="42" rx="2" fill="#CC3300"/>
+          <!-- Container details -->
+          <line x1="130" y1="190" x2="130" y2="240" stroke="#000" stroke-width="1" opacity=".4"/>
+          <line x1="165" y1="190" x2="165" y2="240" stroke="#000" stroke-width="1" opacity=".4"/>
+          <line x1="220" y1="170" x2="220" y2="220" stroke="#000" stroke-width="1" opacity=".4"/>
+          <!-- Ship hull -->
+          <path d="M20 290 Q250 280 480 290 L490 340 L10 340 Z" fill="#1a1a2e" stroke="#FF6A00" stroke-width="2"/>
+          <rect x="40" y="255" width="420" height="38" rx="3" fill="#111" stroke="#FF6A00" stroke-width="1"/>
+          <!-- Water -->
+          <rect x="0" y="340" width="500" height="60" fill="#050A14"/>
+          <path d="M0 345 Q60 338 120 345 Q180 352 240 345 Q300 338 360 345 Q420 352 500 345" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+          <!-- Water reflection -->
+          <path d="M50 355 Q150 350 250 355 Q350 360 450 355" stroke="#FF6A00" stroke-width="1" fill="none" opacity=".2"/>
+          <!-- Lights on cranes -->
+          <circle cx="64" cy="78" r="5" fill="#FF6A00"/>
+          <circle cx="184" cy="58" r="5" fill="#FF6A00"/>
+          <circle cx="304" cy="68" r="5" fill="#FF6A00"/>
+          <circle cx="64" cy="78" r="10" fill="#FF6A00" opacity=".2"/>
+          <circle cx="184" cy="58" r="10" fill="#FF6A00" opacity=".2"/>
+          <circle cx="304" cy="68" r="10" fill="#FF6A00" opacity=".2"/>
+          <defs>
+            <linearGradient id="portSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#050A14"/>
+              <stop offset="100%" stop-color="#0d1b2a"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="about__overlay-stat">
+          <div class="overlay-stat">
+            <span class="num">99.8%</span>
+            <span class="lbl">On-Time Delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about__content">
+      <div class="section-label">About HeavyHaul</div>
+      <h2>30 Years Moving <em>What Others Won't.</em></h2>
+      <p class="about__lead">
+        We specialize in the impossible — nuclear plant components, offshore oil
+        platform modules, wind turbine assemblies, and bridge segments weighing
+        hundreds of tons, delivered on schedule, every time.
+      </p>
+      <ul class="about__features">
+        <li>
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <b>Permit & Route Engineering</b>
+            <p>We handle all oversize/overweight permits, route surveys, and escort coordination in 150+ countries.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <b>24/7 Real-Time Monitoring</b>
+            <p>Live GPS, load sensors, and tilt alerts. Your cargo team sees everything we see, in real time.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <b>Multimodal Solutions</b>
+            <p>Road, rail, sea, and heavy-lift air freight combined seamlessly for door-to-site delivery.</p>
+          </div>
+        </li>
+      </ul>
+      <button class="btn btn--orange">Explore Our Services</button>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─────────────────────────────────────────────────────────── -->
+  <section class="stats">
+    <div class="stats__track">
+      <div class="stats__inner container">
+        <div class="stat-item">
+          <span class="stat-num" data-target="15000">0</span><span class="stat-unit">+</span>
+          <span class="stat-lbl">Shipments / Year</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="150">0</span><span class="stat-unit">+</span>
+          <span class="stat-lbl">Countries Served</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="30">0</span><span class="stat-unit">yrs</span>
+          <span class="stat-lbl">Of Experience</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="4.9">0</span><span class="stat-unit">★</span>
+          <span class="stat-lbl">Client Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─────────────────────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-label">What We Do</div>
+      <h2>End-to-End <em>Cargo Solutions</em></h2>
+
+      <div class="services__grid">
+
+        <div class="svc-card svc-card--dark">
+          <div class="svc-card__num">01</div>
+          <div class="svc-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#FF6A00" opacity=".15"/>
+              <path d="M8 36V22l10-10h12l10 10v14H8Z" stroke="#FF6A00" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M18 36V28h12v8" stroke="#FF6A00" stroke-width="2"/>
+              <circle cx="18" cy="40" r="3" fill="#FF6A00"/>
+              <circle cx="30" cy="40" r="3" fill="#FF6A00"/>
+            </svg>
+          </div>
+          <h3>Project Cargo</h3>
+          <p>End-to-end management of large, complex shipments — from engineering to final placement.</p>
+          <div class="svc-card__link">Learn More →</div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-card__num">02</div>
+          <div class="svc-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#FF6A00" opacity=".15"/>
+              <path d="M8 32l8-12h16l8 12H8Z" stroke="#FF6A00" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M24 20V10M20 14h8" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="15" cy="36" r="3" fill="#FF6A00"/>
+              <circle cx="33" cy="36" r="3" fill="#FF6A00"/>
+              <rect x="12" y="24" width="24" height="10" rx="2" fill="#FF6A00" opacity=".2"/>
+            </svg>
+          </div>
+          <h3>Oversized Transport</h3>
+          <p>Permitted and escorted movement of loads exceeding standard size/weight limits on any route.</p>
+          <div class="svc-card__link">Learn More →</div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-card__num">03</div>
+          <div class="svc-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#FF6A00" opacity=".15"/>
+              <path d="M6 38h36M12 38V22l12-12 12 12v16" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="20" y="28" width="8" height="10" rx="1" fill="#FF6A00" opacity=".5"/>
+              <path d="M18 22h12v6H18z" fill="#FF6A00" opacity=".2"/>
+            </svg>
+          </div>
+          <h3>Port & Terminal Ops</h3>
+          <p>Shore-to-ship and ship-to-shore heavy cargo handling with certified marine cranes and stevedoring.</p>
+          <div class="svc-card__link">Learn More →</div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-card__num">04</div>
+          <div class="svc-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#FF6A00" opacity=".15"/>
+              <path d="M24 6L6 18v24h36V18L24 6Z" stroke="#FF6A00" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 42V30h16v12" stroke="#FF6A00" stroke-width="2"/>
+              <path d="M20 24h8v6h-8z" fill="#FF6A00" opacity=".4"/>
+            </svg>
+          </div>
+          <h3>Secure Warehousing</h3>
+          <p>Climate-controlled and security-monitored industrial warehouses for staging heavy project cargo.</p>
+          <div class="svc-card__link">Learn More →</div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-card__num">05</div>
+          <div class="svc-card__icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#FF6A00" opacity=".15"/>
+              <rect x="4" y="22" width="40" height="20" rx="4" stroke="#FF6A00" stroke-width="2"/>
+              <path d="M12 22V16a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v6" stroke="#FF6A00" stroke-width="2"/>
+              <path d="M18 32h12M24 28v8" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Custom Lashing & Rigging</h3>
+          <p>Engineered lashing plans, custom cradles, and precision rigging for any cargo geometry.</p>
+          <div class="svc-card__link">Learn More →</div>
+        </div>
+
+        <div class="svc-card svc-card--cta">
+          <div class="svc-card__cta-inner">
+            <h3>Ready to Move Your<br/><em>Next Big Load?</em></h3>
+            <p>Tell us the weight, dimensions, and destination — we'll engineer the rest.</p>
+            <button class="btn btn--orange">Start a Project</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ───────────────────────────────────────────────────────── -->
+  <section class="process">
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2>From Quote to <em>Delivery</em><br/>in 4 Steps.</h2>
+
+      <div class="process__steps">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-line"></div>
+          <div class="step-body">
+            <h4>Submit Your Load Details</h4>
+            <p>Weight, dimensions, origin, destination. Our quote engine responds in under 2 hours.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-line"></div>
+          <div class="step-body">
+            <h4>Engineering & Permitting</h4>
+            <p>Our route engineers handle every permit, survey, and escort required by law.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-line"></div>
+          <div class="step-body">
+            <h4>Rigging & Loading</h4>
+            <p>Certified riggers and our purpose-built equipment secure your cargo to exacting spec.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-line"></div>
+          <div class="step-body">
+            <h4>Tracked Delivery & Handoff</h4>
+            <p>Live tracking from pickup to site. We don't leave until you sign off on delivery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─────────────────────────────────────────────────── -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-label">Client Stories</div>
+      <h2>The World's Heaviest<br/><em>Industries Trust Us.</em></h2>
+
+      <div class="testimonials__grid">
+
+        <div class="testi-card">
+          <div class="testi-card__stars">★★★★★</div>
+          <p>"HeavyHaul moved a 340-ton reactor vessel from Rotterdam to our refinery in Saudi Arabia — on time, no incidents, no surprises. Exceptional."</p>
+          <div class="testi-card__author">
+            <div class="author-avatar" style="background:#FF6A00">MK</div>
+            <div>
+              <b>Mohammed Al-Kaabi</b>
+              <small>VP Logistics, Gulf Petrochem</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card testi-card--highlight">
+          <div class="testi-card__stars">★★★★★</div>
+          <p>"Three offshore wind turbine foundations, each 600 tons. They handled permits in 4 countries, port lifts, and final installation. Flawless execution."</p>
+          <div class="testi-card__author">
+            <div class="author-avatar" style="background:#1a4a8a">SL</div>
+            <div>
+              <b>Sara Lindqvist</b>
+              <small>Project Director, NordWind Energy</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-card__stars">★★★★★</div>
+          <p>"We needed a 120m bridge girder moved through a dense urban corridor with zero road closures. HeavyHaul found a way. That's rare expertise."</p>
+          <div class="testi-card__author">
+            <div class="author-avatar" style="background:#2a7a3a">RC</div>
+            <div>
+              <b>Raj Chakraborti</b>
+              <small>Chief Engineer, InfraBuild Corp</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NEWSLETTER ────────────────────────────────────────────────────── -->
+  <section class="newsletter" id="contact">
+    <div class="newsletter__inner container">
+      <div class="newsletter__visual">
+        <svg viewBox="0 0 300 200" fill="none" class="nl-truck">
+          <!-- Mini truck illustration -->
+          <rect x="20" y="80" width="180" height="80" rx="6" fill="#1a1a2e" stroke="#FF6A00" stroke-width="2"/>
+          <rect x="200" y="55" width="80" height="105" rx="8" fill="#0d0d1a" stroke="#FF6A00" stroke-width="2"/>
+          <rect x="210" y="65" width="60" height="45" rx="4" fill="#0a2a4a"/>
+          <rect x="200" y="55" width="6" height="105" rx="3" fill="#FF6A00"/>
+          <rect x="265" y="90" width="15" height="10" rx="3" fill="#FFF3B0"/>
+          <circle cx="60" cy="165" r="20" fill="#111" stroke="#FF6A00" stroke-width="2"/>
+          <circle cx="130" cy="165" r="20" fill="#111" stroke="#FF6A00" stroke-width="2"/>
+          <circle cx="230" cy="165" r="20" fill="#111" stroke="#FF6A00" stroke-width="2"/>
+          <text x="110" y="135" font-family="Bebas Neue,sans-serif" font-size="22" fill="#FF6A00" text-anchor="middle">HEAVYHAUL</text>
+          <!-- Speed lines -->
+          <line x1="0" y1="110" x2="22" y2="110" stroke="#FF6A00" stroke-width="2" opacity=".5"/>
+          <line x1="0" y1="125" x2="18" y2="125" stroke="#FF6A00" stroke-width="2" opacity=".3"/>
+          <line x1="0" y1="140" x2="14" y2="140" stroke="#FF6A00" stroke-width="2" opacity=".2"/>
+        </svg>
+      </div>
+      <div class="newsletter__text">
+        <div class="section-label">Stay Updated</div>
+        <h2>Get Industry Insights<br/><em>Delivered to You.</em></h2>
+        <p>Monthly updates on heavy logistics regulations, route alerts, new fleet additions, and project case studies.</p>
+        <form class="nl-form" onsubmit="handleSubscribe(event)">
+          <input type="email" placeholder="Enter your business email" required />
+          <button type="submit" class="btn btn--orange">
+            Subscribe
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+        <p class="nl-fine">No spam. Unsubscribe any time. Business use only.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#" class="nav__logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="6" fill="#FF6A00"/>
+              <path d="M4 22h24M12 22V14M20 22V16" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="9" cy="24" r="2" fill="#FF6A00" stroke="#fff" stroke-width="2"/>
+              <circle cx="23" cy="24" r="2" fill="#FF6A00" stroke="#fff" stroke-width="2"/>
+              <path d="M4 14h8V8h8l6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>HeavyHaul</span>
+          </a>
+          <p>The world's most trusted heavy logistics and project cargo partner since 1994.</p>
+          <div class="footer__socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Twitter">X</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Project Cargo</a></li>
+            <li><a href="#">Oversized Transport</a></li>
+            <li><a href="#">Port Operations</a></li>
+            <li><a href="#">Heavy Lifting</a></li>
+            <li><a href="#">Warehousing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Fleet</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">News</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+18005551234">+1 800 555 1234</a></li>
+            <li><a href="mailto:ops@heavyhaul.com">ops@heavyhaul.com</a></li>
+            <li><span>HeavyHaul HQ</span></li>
+            <li><span>2400 Industrial Blvd</span></li>
+            <li><span>Houston, TX 77001</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2024 HeavyHaul Logistics Inc. All rights reserved.</p>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
